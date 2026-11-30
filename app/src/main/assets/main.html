@@ -1,11 +1,41 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>BaseApk</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title></title>
 </head>
 <body>
-    <h1>BaseApk</h1>
+<iframe
+  id="frame"
+  src="https://google.com"
+  allow="clipboard-read; clipboard-write; camera; microphone; geolocation; fullscreen"
+  referrerpolicy="no-referrer-when-downgrade"
+  sandbox="allow-forms allow-modals allow-popups allow-scripts allow-same-origin allow-downloads allow-top-navigation-by-user-activation">
+</iframe>
+<script>
+(function(){
+  var f = document.getElementById('frame');
+  var q = new URLSearchParams(location.search);
+  var u = q.get('u');
+  if (u) {
+    try { f.src = decodeURIComponent(u); } catch(e){ f.src = u; }
+  }
+  try {
+    f.addEventListener('load', function(){
+      try {
+        var w = f.contentWindow;
+        if (!w) return;
+        var origReplace = w.location.replace;
+        w.location.replace = function(url){
+          try { f.src = url; } catch(e){}
+        };
+      } catch(e) {
+      }
+    });
+  } catch(e){}
+})();
+</script>
+
 </body>
 </html>
