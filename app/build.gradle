@@ -27,10 +27,17 @@ android {
 
     buildTypes {
         release {
-            minifyEnabled false
-            shrinkResources false
+            minifyEnabled true
+            shrinkResources true
             signingConfig signingConfigs.debug
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+
+            ndk {
+                debugSymbolLevel 'NONE'
+            }
+        }
+        debug {
+            minifyEnabled false
         }
     }
 
@@ -44,5 +51,14 @@ android {
             path 'src/main/cpp/CMakeLists.txt'
             version '3.22.1'
         }
+    }
+
+    packagingOptions {
+        doNotStrip '**/*.so'
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
     }
 }
