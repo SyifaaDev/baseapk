@@ -2,12 +2,10 @@
 -allowaccessmodification
 -mergeinterfacesaggressively
 -overloadaggressively
--useuniqueclassmembernames
 -optimizations !code/simplification/arithmetic,!code/simplification/cast,!field/*,!class/merging/*
 
 -repackageclasses ''
 -flattenpackagehierarchy ''
--defaultpackage ''
 -obfuscationdictionary dict.txt
 -classobfuscationdictionary dict.txt
 -packageobfuscationdictionary dict.txt
